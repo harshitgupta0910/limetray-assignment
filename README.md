@@ -1,16 +1,123 @@
-# React + Vite
+# Advanced Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern task management web app built with React, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+![Advanced Task Manager UI](./image.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project supports task creation, completion tracking, delete, filtering, theme switching, local storage persistence, drag-and-drop reordering, loading feedback, and toast notifications.
 
-## React Compiler
+## Live Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Add new tasks with Enter key support
+- Validation to prevent empty tasks
+- Toggle task completion with checkbox
+- Delete tasks with smooth fade-out animation
+- Filter tasks by All, Completed, and Pending
+- Drag-and-drop reordering (up/down)
+- Dark mode and light mode toggle with icon button
+- Persist tasks and theme in browser localStorage
+- Loading spinner on initial app boot
+- Responsive UI for desktop and mobile
+- Completed task counter
+- Empty state when task list is empty
+- Toast messages for add and delete actions
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 18
+- Vite
+- Tailwind CSS v4
+- React Context API
+- Custom React hooks
+- react-beautiful-dnd
+- react-hot-toast
+
+## Project Structure
+
+src/
+- components/
+	- TaskInput.jsx
+	- FilterBar.jsx
+	- TaskList.jsx
+	- TaskItem.jsx
+- context/
+	- taskContextInstance.js
+	- TaskContext.jsx
+	- useTasks.js
+- hooks/
+	- useLocalStorage.js
+- App.jsx
+- main.jsx
+- index.css
+
+## Context Architecture
+
+This app uses a clean three-part Context setup:
+
+- taskContextInstance.js
+	- Creates and exports the context object
+- TaskContext.jsx
+	- Provides global state and actions through TaskProvider
+	- Handles tasks, filters, theme, reorder logic, and derived values
+- useTasks.js
+	- Custom hook wrapper over useContext for simpler component usage
+	- Includes a safety guard if used outside provider
+
+This separation improves readability, maintainability, and scalability.
+
+## Getting Started
+
+### 1) Clone the repository
+
+git clone https://github.com/harshitgupta0910/limetray-assignment.git
+cd limetray-assignment
+
+### 2) Install dependencies
+
+npm install
+
+### 3) Run development server
+
+npm run dev
+
+Open the local URL shown in terminal, usually:
+
+http://localhost:5173
+
+## Available Scripts
+
+- npm run dev
+	- Start local development server
+- npm run build
+	- Create production build in dist
+- npm run preview
+	- Preview production build locally
+- npm run lint
+	- Run ESLint checks
+
+## Design Notes
+
+- Mobile-first responsive layout
+- Modern glass-like card styling
+- Clean typography and spacing
+- Minimal drag interaction for natural up/down movement
+
+## Persistence Behavior
+
+- Tasks are stored under a localStorage key for task data
+- Theme preference is stored under a localStorage key for UI mode
+- Data remains available after browser refresh
+
+## Performance Considerations
+
+- React.memo used for task item rendering optimization
+- useCallback used for event handlers
+- useMemo used for filtered list and derived counts
+
+## Known Note
+
+- react-beautiful-dnd is deprecated upstream, but used here intentionally to satisfy assignment requirements and provide stable drag-and-drop behavior.
+
+## Author
+
+Harshit Gupta
